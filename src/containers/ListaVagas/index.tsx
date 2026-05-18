@@ -1,20 +1,21 @@
-import { useState } from 'react'
-import FormVagas from '../../components/FormVagas'
-
+import styled from 'styled-components'
 import Vaga from '../../components/Vaga'
 
-import styles from './ListaVagas.module.css'
+const VagasLista = styled.ul`
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  column-gap: 32px;
+  row-gap: 32px;
+  margin-top: 32px;
 
-type Vaga = {
-  id: string
-  titulo: string
-  localizacao: string
-  nivel: string
-  modalidade: string
-  salarioMin: number
-  salarioMax: number
-  requisitos: string[]
-}
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+`
 
 const vagas = [
   {
@@ -42,7 +43,7 @@ const vagas = [
     titulo: 'Desenvolvedor fullstack',
     localizacao: 'remoto',
     nivel: 'pleno',
-    modalidade: 'pj',
+    modalidade: 'clt',
     salarioMin: 4000,
     salarioMax: 6000,
     requisitos: ['HTML', 'CSS', 'JavaScript', 'jQuery']
@@ -89,32 +90,25 @@ const vagas = [
   }
 ]
 
-const ListaVagas = () => {
-  const [filtro, setFiltro] = useState<string>('')
-
-  const vagasFiltradas = vagas.filter(
-    (x) => x.titulo.toLocaleLowerCase().search(filtro) >= 0
-  )
-
-  return (
-    <div>
-      <FormVagas aoPesquisar={(termo: string) => setFiltro(termo)} />
-      <ul className={styles.vagas}>
-        {vagasFiltradas.map((vag) => (
+const ListaVagas = () => (
+  <main>
+    <div className="container">
+      <VagasLista>
+        {vagas.map((vaga) => (
           <Vaga
-            key={vag.id}
-            titulo={vag.titulo}
-            localizacao={vag.localizacao}
-            nivel={vag.nivel}
-            modalidade={vag.modalidade}
-            salarioMin={vag.salarioMin}
-            salarioMax={vag.salarioMax}
-            requisitos={vag.requisitos}
+            key={vaga.id}
+            titulo={vaga.titulo}
+            localizacao={vaga.localizacao}
+            nivel={vaga.nivel}
+            modalidade={vaga.modalidade}
+            salarioMin={vaga.salarioMin}
+            salarioMax={vaga.salarioMax}
+            requisitos={vaga.requisitos}
           />
         ))}
-      </ul>
+      </VagasLista>
     </div>
-  )
-}
+  </main>
+)
 
 export default ListaVagas
