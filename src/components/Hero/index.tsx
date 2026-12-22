@@ -38,7 +38,9 @@ const HeroTitle = styled.h2`
 const Hero = () => (
   <FormHero>
     <div className="container">
-      <HeroTitle>As melhores vagas para tecnologia, design e artes visuais.</HeroTitle>
+      <HeroTitle>
+        As melhores vagas para tecnologia, design e artes visuais.
+      </HeroTitle>
     </div>
   </FormHero>
 )

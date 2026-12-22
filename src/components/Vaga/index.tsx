@@ -5,7 +5,7 @@ const VagaEstilizada = styled.li`
   background-color: var(--cor-secundaria);
   color: var(--cor-principal);
   padding: 16px;
-  transition: all ease .3s;
+  transition: all ease 0.3s;
   border-radius: 8px;
 
   &:hover {
@@ -60,7 +60,9 @@ const Vaga = (props: Props) => (
       <li>Localizacao: {props.localizacao}</li>
       <li>Nivel: {props.nivel}</li>
       <li>Tipo: {props.modalidade}</li>
-      <li>Salario: {props.salarioMin} - {props.salarioMax}</li>
+      <li>
+        Salario: {props.salarioMin} - {props.salarioMax}
+      </li>
       <li>Requisitos: {props.requisitos.join(', ')}</li>
     </ul>
     <VagaLink href="#">Ver detalhes e candidatar-se</VagaLink>

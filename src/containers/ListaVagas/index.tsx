@@ -90,25 +90,41 @@ const vagas = [
   }
 ]
 
-const ListaVagas = () => (
-  <main>
-    <div className="container">
-      <VagasLista>
-        {vagas.map((vaga) => (
-          <Vaga
-            key={vaga.id}
-            titulo={vaga.titulo}
-            localizacao={vaga.localizacao}
-            nivel={vaga.nivel}
-            modalidade={vaga.modalidade}
-            salarioMin={vaga.salarioMin}
-            salarioMax={vaga.salarioMax}
-            requisitos={vaga.requisitos}
-          />
-        ))}
-      </VagasLista>
-    </div>
-  </main>
-)
+const ListaVagas = ({ termo }: { termo: string }) => {
+  const busca = termo.trim().toLocaleLowerCase()
+  const filtradas = vagas.filter((vaga) =>
+    [
+      vaga.titulo,
+      vaga.localizacao,
+      vaga.nivel,
+      vaga.modalidade,
+      ...vaga.requisitos
+    ]
+      .join(' ')
+      .toLocaleLowerCase()
+      .includes(busca)
+  )
+  return (
+    <main>
+      <div className="container">
+        <VagasLista>
+          {filtradas.length === 0 && <li>Nenhuma vaga encontrada.</li>}
+          {filtradas.map((vaga) => (
+            <Vaga
+              key={vaga.id}
+              titulo={vaga.titulo}
+              localizacao={vaga.localizacao}
+              nivel={vaga.nivel}
+              modalidade={vaga.modalidade}
+              salarioMin={vaga.salarioMin}
+              salarioMax={vaga.salarioMax}
+              requisitos={vaga.requisitos}
+            />
+          ))}
+        </VagasLista>
+      </div>
+    </main>
+  )
+}
 
 export default ListaVagas
